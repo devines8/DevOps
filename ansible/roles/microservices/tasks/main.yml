@@ -1,0 +1,12 @@
+﻿---
+- import_tasks: docker.yml
+  tags: [deploy]
+
+- import_tasks: clone.yml
+  tags: [deploy]
+
+- import_tasks: start.yml
+  tags: [start]
+
+- import_tasks: stop.yml
+  tags: [stop]

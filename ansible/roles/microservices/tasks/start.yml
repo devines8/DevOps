@@ -1,0 +1,25 @@
+﻿---
+- name: Docker compose up
+  command: docker compose up -d --build
+  args:
+    chdir: "{{ project_dir }}/DevOps"
+
+- name: Wait for frontend and backend API
+  uri:
+    url: "http://127.0.0.1:{{ frontend_port }}/api/data"
+    method: GET
+    status_code: 200
+  register: api_check
+  until: api_check.status == 200
+  retries: 30
+  delay: 2
+
+- name: Docker compose ps
+  command: docker compose ps
+  args:
+    chdir: "{{ project_dir }}/DevOps"
+  register: compose_ps
+
+- name: Show containers
+  debug:
+    var: compose_ps.stdout_lines

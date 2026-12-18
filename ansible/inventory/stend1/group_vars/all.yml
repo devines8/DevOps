@@ -1,0 +1,14 @@
+﻿project_dir: /opt/microservices
+frontend_port: 8082
+service_version: v2.0-docker
+devops_version: fix/lr3/ansible
+repos:
+  - name: frontend
+    url: https://github.com/devines8/frontend.git
+    version: "{{ service_version }}"
+  - name: backend
+    url: https://github.com/devines8/backend.git
+    version: "{{ service_version }}"
+  - name: DevOps
+    url: https://github.com/devines8/DevOps.git
+    version: "{{ devops_version }}"

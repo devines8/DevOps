@@ -1,0 +1,5 @@
+﻿---
+- name: Docker compose down
+  command: docker compose down
+  args:
+    chdir: "{{ project_dir }}/DevOps"
